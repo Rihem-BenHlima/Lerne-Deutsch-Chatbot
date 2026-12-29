@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>DeutschPilot — Your AI German Tutor</title>
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="welcome-active">
+  <script>
+    try {
+      if (sessionStorage.getItem("deutschpilot-entered") === "1") {
+        document.body.classList.remove("welcome-active");
+      }
+    } catch {}
+  </script>
+  <div class="scene-bg" aria-hidden="true">
+    <div class="scene-topo"></div>
+    <span class="scene-glow g1"></span>
+    <span class="scene-glow g2"></span>
+    <span class="scene-glow g3"></span>
+    <span class="scene-glow g4"></span>
+  </div>
+
+  <!-- WELCOME LANDING SCREEN -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to Lerne Deutsch">
+    <div class="welcome-bg" aria-hidden="true"></div>
+    <button id="welcome-theme-toggle" class="welcome-theme-btn" type="button" aria-label="Toggle Light and Dark mode">
+      <span id="welcome-theme-icon" aria-hidden="true">🌙</span>
+      <span id="welcome-theme-label">Dark</span>
+    </button>
+
+    <div class="welcome-stage">
+      <div class="welcome-cluster" aria-hidden="true">
+        <!-- Mini Owl 1 (top-left): Owl reading an open yellow book -->
+        <svg class="de-sticker st-1" viewBox="0 0 100 100" fill="none">
+          <path d="M26 32 L20 20 L34 26 Z M74 32 L80 20 L66 26 Z" fill="var(--owl-body)"/>
+          <rect x="20" y="24" width="60" height="62" rx="30" fill="var(--owl-body)"/>
+          <ellipse cx="50" cy="64" rx="20" ry="16" fill="var(--owl-belly)"/>
+          <circle cx="38" cy="45" r="9.5" fill="#ffffff"/>
+          <circle cx="62" cy="45" r="9.5" fill="#ffffff"/>
+          <circle cx="39" cy="45" r="4.8" fill="#0f172a"/>
+          <circle cx="61" cy="45" r="4.8" fill="#0f172a"/>
+          <circle cx="37.5" cy="43" r="1.7" fill="#ffffff"/>
+          <circle cx="59.5" cy="43" r="1.7" fill="#ffffff"/>
+          <path d="M46 52 L54 52 L50 58 Z" fill="var(--owl-accent)"/>
+          <path d="M22 66 L50 71 L78 66 L78 86 L50 90 L22 86 Z" fill="#f59e0b"/>
+          <path d="M26 68 L49 72 L49 87 L26 84 Z M74 68 L51 72 L51 87 L74 84 Z" fill="#fef3c7"/>
+        </svg>
+
+        <!-- Mini Owl 2 (top-right): Happy owl with German flag -->
+        <svg class="de-sticker st-2" viewBox="0 0 110 100" fill="none">
+          <path d="M26 32 L20 20 L34 26 Z M74 32 L80 20 L66 26 Z" fill="var(--owl-body)"/>
+          <rect x="20" y="24" width="60" height="62" rx="30" fill="var(--owl-body)"/>
+          <ellipse cx="50" cy="64" rx="20" ry="16" fill="var(--owl-belly)"/>
+          <path d="M31 48 Q38 40 45 48 M55 48 Q62 40 69 48" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="29" cy="54" rx="4.5" ry="2.6" fill="#fb7185" opacity="0.75"/>
+          <ellipse cx="71" cy="54" rx="4.5" ry="2.6" fill="#fb7185" opacity="0.75"/>
+          <path d="M46 53 L54 53 L50 59 Z" fill="var(--owl-accent)"/>
+          <rect x="83" y="22" width="3.5" height="58" rx="1.5" fill="#ffffff"/>
+          <rect x="86.5" y="23" width="18" height="4.5" fill="#111827"/>
+          <rect x="86.5" y="27.5" width="18" height="4.5" fill="#dc2626"/>
+          <rect x="86.5" y="32" width="18" height="4.5" fill="#facc15"/>
+        </svg>
+
+        <!-- German Brezel (bottom-left) -->
+        <svg class="de-sticker st-3" viewBox="0 0 100 100" fill="none">
+          <path d="M50 76 C22 76, 14 54, 24 38 C33 24, 48 30, 50 48 C52 30, 67 24, 76 38 C86 54, 78 76, 50 76 Z" stroke="#d97706" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 44 L70 64 M70 44 L30 64" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="32" cy="40" r="2.2" fill="#fef3c7"/>
+          <circle cx="67" cy="41" r="2.2" fill="#fef3c7"/>
+          <circle cx="50" cy="74" r="2.2" fill="#fef3c7"/>
+          <circle cx="24" cy="56" r="2.2" fill="#fef3c7"/>
+        </svg>
+
+        <!-- Mini Owl 3 (bottom-right): Owl holding pink coffee mug -->
+        <svg class="de-sticker st-4" viewBox="0 0 100 100" fill="none">
+          <path d="M26 32 L20 20 L34 26 Z M74 32 L80 20 L66 26 Z" fill="var(--owl-body)"/>
+          <rect x="20" y="24" width="60" height="62" rx="30" fill="var(--owl-body)"/>
+          <ellipse cx="50" cy="64" rx="20" ry="16" fill="var(--owl-belly)"/>
+          <circle cx="38" cy="45" r="9" fill="#ffffff"/>
+          <circle cx="62" cy="45" r="9" fill="#ffffff"/>
+          <circle cx="39" cy="45" r="4.5" fill="#0f172a"/>
+          <circle cx="61" cy="45" r="4.5" fill="#0f172a"/>
+          <path d="M46 52 L54 52 L50 58 Z" fill="var(--owl-accent)"/>
+          <rect x="35" y="64" width="28" height="22" rx="5" fill="#fb7185"/>
+          <path d="M63 69 C70 69, 70 80, 63 80" stroke="#fb7185" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <!-- White Brandenburger Tor (mid-left) -->
+        <svg class="de-sticker st-5" viewBox="0 0 100 100" fill="none">
+          <rect x="16" y="76" width="68" height="7" rx="2" fill="#ffffff"/>
+          <rect x="22" y="42" width="7" height="34" rx="1.5" fill="#f1f5f9"/>
+          <rect x="36" y="42" width="7" height="34" rx="1.5" fill="#f1f5f9"/>
+          <rect x="57" y="42" width="7" height="34" rx="1.5" fill="#f1f5f9"/>
+          <rect x="71" y="42" width="7" height="34" rx="1.5" fill="#f1f5f9"/>
+          <rect x="18" y="32" width="64" height="10" rx="2" fill="#ffffff"/>
+          <path d="M38 32 L43 22 L57 22 L62 32 Z" fill="var(--owl-accent)"/>
+        </svg>
+
+        <!-- German Tricolor Heart (mid-right) -->
+        <svg class="de-sticker st-6" viewBox="0 0 100 100" fill="none">
+          <path d="M50 80 C24 62, 14 44, 24 28 C32 16, 46 20, 50 30 C54 20, 68 16, 76 28 C86 44, 76 62, 50 80 Z" fill="#dc2626"/>
+          <path d="M24 28 C32 16, 46 20, 50 30 C54 20, 68 16, 76 28 C79 33, 80 38, 79 44 L21 44 C20 38, 21 33, 24 28 Z" fill="#111827"/>
+          <path d="M29 61 L71 61 C65 68, 58 74, 50 80 C42 74, 35 68, 29 61 Z" fill="#facc15"/>
+        </svg>
+
+        <!-- Word Pills matching screenshot -->
+        <div class="de-pill p-1">the · the · the</div>
+        <div class="de-pill p-2">Hello Berlin</div>
+        <div class="de-pill p-3">Coffee please</div>
+        <div class="de-pill p-4">Pronunciation</div>
+      </div>
+
+      <div class="welcome-wrap">
+        <div class="owl-stage">
+          <div class="owl-halo"></div>
+          <svg class="owl-svg" viewBox="0 0 240 240" fill="none" aria-label="Lerne Deutsch owl assistant">
+            <path d="M64 66 C48 40, 62 24, 86 48 Z" fill="var(--owl-body)"/>
+            <path d="M176 66 C192 40, 178 24, 154 48 Z" fill="var(--owl-body)"/>
+            <path d="M66 60 C58 44, 65 36, 78 48 Z" fill="var(--owl-wing)"/>
+            <path d="M174 60 C182 44, 175 36, 162 48 Z" fill="var(--owl-wing)"/>
+            <rect x="50" y="48" width="140" height="150" rx="70" fill="var(--owl-body)"/>
+            <path d="M54 122 C39 127, 37 156, 53 166 C60 169, 63 156, 59 140 C57 130, 56 125, 54 122 Z" fill="var(--owl-wing)"/>
+            <path d="M186 122 C201 127, 203 156, 187 166 C180 169, 177 156, 181 140 C183 130, 184 125, 186 122 Z" fill="var(--owl-wing)"/>
+            <ellipse cx="120" cy="154" rx="48" ry="40" fill="var(--owl-belly)"/>
+            <path d="M98 158 Q106 165 114 158 M116 158 Q124 165 132 158 M134 158 Q140 164 146 158" stroke="var(--owl-wing)" stroke-width="2.4" stroke-linecap="round" opacity="0.28"/>
+            <path d="M106 172 Q114 179 122 172 M122 172 Q130 179 138 172" stroke="var(--owl-wing)" stroke-width="2.4" stroke-linecap="round" opacity="0.25"/>
+            <circle cx="92" cy="102" r="29" fill="#ffffff"/>
+            <circle cx="148" cy="102" r="29" fill="#ffffff"/>
+            <g class="owl-eye-r">
+              <circle cx="146" cy="103" r="16.5" fill="#0f172a"/>
+              <circle cx="141" cy="96" r="5.5" fill="#ffffff"/>
+              <circle cx="152" cy="109" r="2.3" fill="#ffffff" opacity="0.85"/>
+            </g>
+            <circle cx="94" cy="103" r="16.5" fill="#0f172a"/>
+            <circle cx="89" cy="96" r="5.5" fill="#ffffff"/>
+            <circle cx="100" cy="109" r="2.3" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="64" cy="120" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+            <ellipse cx="176" cy="120" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+            <path d="M110 110 Q120 105 130 110 L122 124 Q120 128 118 124 Z" fill="var(--owl-accent)"/>
+            <path d="M74 134 Q120 148 166 134 L162 142 Q120 156 78 142 Z" fill="#111827"/>
+            <path d="M78 140 Q120 154 162 140 L159 147 Q120 160 81 147 Z" fill="#dc2626"/>
+            <path d="M81 146 Q120 159 159 146 L156 152 Q120 164 84 152 Z" fill="#facc15"/>
+            <path d="M146 140 L156 166 L142 162 L138 144 Z" fill="#dc2626"/>
+            <path d="M151 154 L156 166 L142 162 L140 156 Z" fill="#facc15"/>
+            <path d="M92 196 C88 205, 84 206, 86 208 M96 196 C96 206, 95 208, 97 208 M100 196 C103 205, 106 206, 104 208" stroke="var(--owl-accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M136 196 C133 205, 130 206, 132 208 M140 196 C140 206, 140 208, 142 208 M144 196 C148 205, 152 206, 150 208" stroke="var(--owl-accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M196 56 L199 63 L206 66 L199 69 L196 76 L193 69 L186 66 L193 63 Z" fill="var(--owl-accent)" opacity="0.9"/>
+          </svg>
+        </div>
+
+        <div class="welcome-title-block">
+          <h1 class="welcome-title">Lerne Deutsch</h1>
+          <p class="welcome-subtitle">Grammatik, Wortschatz &amp; Aussprache — alles an einem Ort.</p>
+        </div>
+
+        <button id="tap-start" class="tap-btn" type="button">
+          <span>Tap to start</span>
+          <span class="tap-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Frosted Glass Chat History Sidebar (Collapsible on PC, Drawer on Mobile) -->
+    <aside class="history-sidebar" id="history-sidebar" aria-label="Chat history">
+      <div class="side-head">
+        <button id="brand-home" class="side-brand" type="button" title="Go home">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-name">DeutschPilot</span>
+        </button>
+        <button id="close-sidebar" class="side-icon-btn" type="button" title="Hide sidebar" aria-label="Hide sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <button id="side-new-chat" class="side-new-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New chat</span>
+      </button>
+
+      <div class="side-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="history-search" type="search" placeholder="Search chats…" autocomplete="off">
+      </div>
+
+      <div class="side-label-row">
+        <span class="side-label">History</span>
+        <button id="clear-history" class="side-clear-btn" type="button" title="Clear all chats">Clear</button>
+      </div>
+
+      <div id="chat-history-list" class="history-list">
+        <div class="history-empty">No saved chats yet.</div>
+      </div>
+
+      <div class="side-footer">
+        <label class="memory-card" for="memory-toggle">
+          <div class="memory-copy">
+            <div class="memory-title">
+              <span aria-hidden="true">🧠</span> Cross-chat memory
+            </div>
+            <div class="memory-sub">Connect past chats to new answers</div>
+          </div>
+          <span class="switch">
+            <input id="memory-toggle" type="checkbox">
+            <span class="slider"></span>
+          </span>
+        </label>
+        <button id="signout-btn" class="side-signout-btn" type="button" title="Return to Lerne Deutsch welcome page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Welcome screen</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <div class="main-stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="toggle-sidebar" class="icon-pill sq" type="button" title="Toggle chat history" aria-label="Toggle chat history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+          </button>
+          <span id="status-pill" class="status-pill">
+            <span id="health-dot" class="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </span>
+        </div>
+
+        <div class="topbar-center hide-sm">
+          <nav class="seg-nav" aria-label="Primary navigation">
+            <button type="button" class="seg-btn active" data-view="home">Home</button>
+            <button type="button" class="seg-btn" data-view="library">Reference</button>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <button id="new-chat" class="icon-pill" type="button" title="New conversation" aria-label="New conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="hide-md">New</span>
+          </button>
+          <div class="bg-dropdown" id="bg-dropdown">
+            <button id="bg-toggle" class="icon-pill" type="button" aria-haspopup="menu" aria-expanded="false" title="Background preferences" aria-label="Background preferences">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L7 20"/></svg>
+              <span class="hide-md">Backdrop</span>
+            </button>
+            <div id="bg-menu" class="bg-menu" role="menu" hidden>
+              <div class="bg-menu-head">
+                <span>Background</span>
+                <span class="bg-menu-sub">6 options</span>
+              </div>
+              <div id="bg-grid" class="bg-grid"></div>
+            </div>
+          </div>
+          <button id="theme-toggle" class="icon-pill theme-pill" type="button" title="Switch Light / Dark mode" aria-label="Switch Light and Dark mode">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label" class="hide-sm">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="canvas" class="canvas" aria-live="polite">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active">
+          <div class="hero-stage">
+            <div class="hero-orb-row">
+              <div class="hero-orb" aria-hidden="true"><span class="orb-sheen"></span></div>
+            </div>
+            <h1 id="greeting" class="hero-heading">Guten Tag!<br>What’s on your mind?</h1>
+
+            <div id="hero-composer-slot" class="hero-composer-slot"></div>
+
+            <div id="pill-row" class="pill-row">
+              <button type="button" class="quick-pill" data-prompt="Explain simply: ">Learn a rule</button>
+              <button type="button" class="quick-pill" data-prompt="Check my German sentence: ">Check my German</button>
+              <button type="button" class="quick-pill" data-prompt="Let's practice a natural German dialogue about ">Practice dialogue</button>
+              <button type="button" class="quick-pill" data-prompt="Compare ">Compare words</button>
+              <button type="button" class="quick-pill" data-prompt="Quiz me on ">Quick quiz</button>
+            </div>
+
+            <div class="bento-grid">
+              <div class="bento-card">
+                <div class="bento-head">
+                  <span class="bento-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    Jump back in
+                  </span>
+                  <span class="bento-meta" id="today-count">0 today</span>
+                </div>
+                <div id="recent-list" class="bento-list"></div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-head">
+                  <span class="bento-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                    Instant study tools
+                  </span>
+                  <button type="button" class="bento-link" data-goto="library">All →</button>
+                </div>
+                <div id="tool-grid" class="tool-grid"></div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-head">
+                  <span class="bento-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+                    Keep exploring
+                  </span>
+                </div>
+                <div id="explore-list" class="bento-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAT VIEW -->
+        <section id="view-chat" class="view">
+          <div id="chat" class="chat-thread"></div>
+        </section>
+
+        <!-- REFERENCE VIEW -->
+        <section id="view-library" class="view">
+          <div class="library-wrap">
+            <div class="library-head">
+              <div>
+                <h2>Instant Reference Library</h2>
+                <p>Verified German tables and guides — zero wait, grounded locally.</p>
+              </div>
+            </div>
+            <div id="ref-grid" class="ref-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Composer Dock -->
+      <div id="composer-dock" class="composer-dock" hidden>
+        <form id="form" class="composer-box">
+          <input id="input" autocomplete="off" maxlength="500" placeholder="Ask DeutschPilot anything about German…">
+          <div class="composer-bar">
+            <div class="composer-left">
+              <button id="clear-btn" class="mini-circle" type="button" title="New chat" aria-label="New chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="style-dropdown" id="style-dropdown">
+                <button id="style-toggle" class="style-chip" type="button" aria-haspopup="menu" aria-expanded="false" title="Choose response style">
+                  <span id="style-label">Quick response</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div id="style-menu" class="style-menu" role="menu" hidden></div>
+              </div>
+              <span id="memory-badge" class="memory-pill" hidden>Memory ON</span>
+            </div>
+            <div class="composer-right">
+              <button id="voice-open" class="mini-circle" type="button" title="Pronounce a German word or phrase (offline)" aria-label="Open pronunciation studio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+              </button>
+              <button id="stop" class="send-btn danger" type="button" hidden aria-label="Stop" title="Stop">■</button>
+              <button id="send" class="send-btn" type="submit" aria-label="Send" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mobile Floating Bottom Dock -->
+      <nav class="mobile-dock" aria-label="Mobile navigation">
+        <button type="button" class="mob-btn active" data-view="home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        </button>
+        <button id="mob-fab" class="mob-fab" type="button" aria-label="New question">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" class="mob-btn" data-view="library" aria-label="Reference">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Offline Pronunciation Studio Modal -->
+  <div id="voice-modal" class="voice-modal" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title" hidden>
+    <div class="voice-card">
+      <div class="voice-head">
+        <div>
+          <h3 id="voice-modal-title">German Pronunciation</h3>
+          <div id="voice-status-line" class="voice-status-line">Checking offline voice…</div>
+        </div>
+        <button id="voice-close" class="side-icon-btn" type="button" aria-label="Close pronunciation studio">✕</button>
+      </div>
+
+      <form id="voice-form" class="voice-input-row">
+        <input id="voice-input" type="text" maxlength="180" autocomplete="off" placeholder="Type a German word or phrase (e.g. Straße)…">
+        <button id="voice-submit" class="voice-gen-btn" type="submit">Speak</button>
+      </form>
+
+      <div class="voice-samples">
+        <button type="button" class="voice-sample" data-say="Straße">Straße</button>
+        <button type="button" class="voice-sample" data-say="Entschuldigung">Entschuldigung</button>
+        <button type="button" class="voice-sample" data-say="Wie geht es dir?">Wie geht es dir?</button>
+        <button type="button" class="voice-sample" data-say="Ich hätte gern einen Kaffee.">Kaffee bestellen</button>
+      </div>
+
+      <div id="voice-player" class="voice-player" hidden>
+        <button id="voice-play-btn" class="voice-play-btn" type="button" aria-label="Play or pause">
+          <svg id="voice-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <div class="voice-wave-area">
+          <div class="voice-phrase-row">
+            <span id="voice-phrase-text" class="voice-phrase-text"></span>
+            <span id="voice-time" class="voice-time">0:00</span>
+          </div>
+          <div class="voice-bars" id="voice-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="voice-progress"><div id="voice-progress-fill" class="voice-progress-fill"></div></div>
+        </div>
+        <div class="voice-speed">
+          <button type="button" class="speed-pill" data-rate="0.75">0.75×</button>
+          <button type="button" class="speed-pill active" data-rate="1">1×</button>
+        </div>
+      </div>
+
+      <div id="voice-error" class="voice-error" hidden></div>
+
+      <div id="voice-spell-wrap" class="voice-spell-wrap" hidden>
+        <div class="voice-spell-label">Letter-by-letter spelling</div>
+        <div id="voice-spell-grid" class="voice-spell-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=15"></script>
+</body>
+</html>

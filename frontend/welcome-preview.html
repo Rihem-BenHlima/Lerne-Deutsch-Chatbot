@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Lerne Deutsch — Welcome Preview</title>
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-grad:
+        linear-gradient(180deg, rgba(16, 78, 130, 0.12) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 250, 240, 0.10) 100%),
+        url("backgrounds/meadow.jpg") center bottom / cover no-repeat,
+        linear-gradient(180deg, #7db0d4 0%, #bed7e8 50%, #efe3cd 100%);
+      --glass: rgba(255, 255, 255, 0.70);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --border: rgba(255, 255, 255, 0.82);
+      --text: #0f172a;
+      --text-hero: #ffffff;
+      --text-muted: #334155;
+      --hero-shadow: 0 4px 24px rgba(15, 45, 80, 0.25);
+      --cta-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      --cta-fg: #ffffff;
+      --cta-badge-bg: rgba(255, 255, 255, 0.18);
+      --cta-ring: rgba(255, 255, 255, 0.55);
+      --halo: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(147, 197, 253, 0.34) 48%, transparent 72%);
+      --owl-body: #334155;
+      --owl-belly: #f8fafc;
+      --owl-wing: #1e293b;
+      --owl-wing-tip: #475569;
+      --owl-accent: #f59e0b;
+      --owl-cheek: #fda4af;
+      --shadow-card: 0 22px 54px rgba(15, 40, 75, 0.18);
+    }
+
+    html[data-theme="dark"] {
+      --bg-grad:
+        radial-gradient(ellipse 72% 48% at 50% -6%, rgba(88, 55, 210, 0.58) 0%, rgba(49, 28, 120, 0.28) 46%, transparent 76%),
+        radial-gradient(ellipse 52% 40% at 88% 82%, rgba(99, 102, 241, 0.22) 0%, transparent 70%),
+        linear-gradient(180deg, #0b0c1c 0%, #070812 52%, #06070e 100%);
+      --glass: rgba(18, 20, 34, 0.74);
+      --glass-strong: rgba(22, 25, 42, 0.90);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f3f4ff;
+      --text-hero: #ffffff;
+      --text-muted: #c2c6de;
+      --hero-shadow: 0 4px 28px rgba(124, 58, 237, 0.40);
+      --cta-bg: linear-gradient(135deg, #c8f542 0%, #a3e635 100%);
+      --cta-fg: #0a0b12;
+      --cta-badge-bg: rgba(10, 11, 18, 0.14);
+      --cta-ring: rgba(200, 245, 66, 0.36);
+      --halo: radial-gradient(circle, rgba(139, 92, 246, 0.48) 0%, rgba(56, 189, 248, 0.18) 48%, transparent 72%);
+      --owl-body: #4c1d95;
+      --owl-belly: #ede9fe;
+      --owl-wing: #3b0764;
+      --owl-wing-tip: #6d28d9;
+      --owl-accent: #c8f542;
+      --owl-cheek: #f472b6;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.54);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font: 15px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      height: 100dvh;
+      height: 100vh;
+      background: var(--bg-grad);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: background 0.35s ease;
+    }
+
+    .top-controls {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Full-canvas floating German illustrations & mini-owls using open side space */
+    .ambient-chips {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .float-chip {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+      animation: chipFloat 5.2s ease-in-out infinite;
+    }
+    .fc-1 { left: 22%; top: 18%;    animation-delay: 0s; }
+    .fc-2 { right: 22%; top: 18%;   animation-delay: -1.3s; }
+    .fc-3 { left: 21%; bottom: 26%; animation-delay: -2.6s; }
+    .fc-4 { right: 21%; bottom: 26%;animation-delay: -3.8s; }
+
+    /* Cute borderless SVG stickers: clustered closer around the owl */
+    .de-sticker {
+      position: absolute;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.18));
+      animation: chipFloat 5.6s ease-in-out infinite;
+    }
+    .st-1 { left: 29%; top: 10%;    width: 74px; animation-delay: -0.7s; }
+    .st-2 { right: 28%; top: 10%;   width: 76px; animation-delay: -2.2s; }
+    .st-3 { left: 27%; bottom: 18%; width: 72px; animation-delay: -3.1s; }
+    .st-4 { right: 27%; bottom: 18%;width: 72px; animation-delay: -1.4s; }
+    .st-5 { left: 17%; top: 38%;    width: 66px; animation-delay: -4.0s; }
+    .st-6 { right: 17%; top: 38%;   width: 64px; animation-delay: -2.8s; }
+
+    .welcome-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Owl Stage (1 movement: gentle vertical float) */
+    .owl-stage {
+      position: relative;
+      width: 264px;
+      height: 264px;
+      display: grid;
+      place-items: center;
+      animation: owlFloat 4.2s ease-in-out infinite;
+    }
+
+    .owl-halo {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: var(--halo);
+      animation: haloPulse 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .owl-svg {
+      position: relative;
+      width: 264px;
+      height: 264px;
+      overflow: visible;
+      transform-origin: 50% 62%;
+      animation: owlShake 4.8s ease-in-out infinite;
+      filter: drop-shadow(0 22px 30px rgba(15, 23, 42, 0.24));
+    }
+
+    .owl-eye-r {
+      transform-origin: 148px 102px;
+      animation: owlWink 4.8s ease-in-out infinite;
+    }
+
+    @keyframes owlShake {
+      0%, 8%    { transform: rotate(0deg); }
+      18%       { transform: rotate(9deg); }
+      30%       { transform: rotate(-9deg); }
+      42%       { transform: rotate(6deg); }
+      52%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes owlWink {
+      0%, 58%   { transform: scaleY(1); }
+      65%, 74%  { transform: scaleY(0.1); }
+      82%, 100% { transform: scaleY(1); }
+    }
+
+    @keyframes owlFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.78; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes wingWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Title block */
+    .title-block { animation: riseIn 0.6s ease both; }
+    .title {
+      margin: 0;
+      font-size: clamp(40px, 6.5vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--text-hero);
+      text-shadow: var(--hero-shadow);
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-hero);
+      opacity: 0.92;
+      text-shadow: var(--hero-shadow);
+    }
+
+    /* Upgraded Premium Tap-to-Start Button */
+    .tap-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 10px 12px 10px 28px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font: inherit;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 var(--cta-ring), var(--shadow-card);
+      animation: riseIn 0.7s ease 0.12s both, ctaPulse 2.8s ease-out 1s infinite;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .tap-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.07); }
+    .tap-btn:active { transform: scale(0.98); }
+    .tap-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--cta-badge-bg);
+      display: grid;
+      place-items: center;
+    }
+    .tap-icon-badge svg { width: 18px; height: 18px; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ctaPulse {
+      0% { box-shadow: 0 0 0 0 var(--cta-ring), var(--shadow-card); }
+      70% { box-shadow: 0 0 0 14px transparent, var(--shadow-card); }
+      100% { box-shadow: 0 0 0 0 transparent, var(--shadow-card); }
+    }
+
+    .preview-note {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 820px) {
+      .st-5, .st-6 { display: none; }
+      .fc-1 { left: 4%; top: 13%; }
+      .fc-2 { right: 4%; top: 14%; }
+      .fc-3 { left: 4%; bottom: 12%; }
+      .fc-4 { right: 4%; bottom: 12%; }
+      .st-1 { left: 12%; top: 6%;  width: 60px; }
+      .st-2 { right: 12%; top: 6%; width: 62px; }
+      .st-3 { left: 12%; bottom: 5%; width: 60px; }
+      .st-4 { right: 12%; bottom: 5%; width: 58px; }
+    }
+
+    @media (max-width: 540px) {
+      .owl-stage, .owl-svg { width: 204px; height: 204px; }
+      .float-chip { font-size: 11.5px; padding: 6px 11px; }
+      .fc-1 { left: 4%; top: 12%; }
+      .fc-2 { right: 4%; top: 13%; }
+      .fc-3 { left: 4%; bottom: 10%; }
+      .fc-4 { right: 4%; bottom: 10%; }
+      .st-1, .st-2 { width: 52px; top: 6%; }
+      .st-3, .st-4 { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="top-controls">
+      <span class="pill" style="cursor:default">Standalone Preview</span>
+      <button id="theme-toggle" class="pill" type="button" aria-label="Toggle Light and Dark mode">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+
+    <!-- Floating German Word Pills & Cute Mini-Owl / Germany Stickers (no emoji bubbles) -->
+    <div class="ambient-chips" aria-hidden="true">
+      <span class="float-chip fc-1">der · die · das</span>
+      <span class="float-chip fc-2">Hallo Berlin</span>
+      <span class="float-chip fc-3">Kaffee bitte</span>
+      <span class="float-chip fc-4">Aussprache</span>
+
+      <!-- Sticker 1: Cute Mini Owl reading a German book -->
+      <svg class="de-sticker st-1" viewBox="0 0 100 100" fill="none">
+        <path d="M26 28 C20 16, 28 10, 38 22 Z" fill="var(--owl-wing)"/>
+        <path d="M74 28 C80 16, 72 10, 62 22 Z" fill="var(--owl-wing)"/>
+        <rect x="20" y="20" width="60" height="62" rx="30" fill="var(--owl-body)"/>
+        <ellipse cx="50" cy="60" rx="21" ry="17" fill="var(--owl-belly)"/>
+        <circle cx="38" cy="43" r="11" fill="#fff"/>
+        <circle cx="62" cy="43" r="11" fill="#fff"/>
+        <circle cx="39" cy="45" r="5.5" fill="#0f172a"/>
+        <circle cx="61" cy="45" r="5.5" fill="#0f172a"/>
+        <circle cx="41" cy="43" r="2" fill="#fff"/>
+        <circle cx="63" cy="43" r="2" fill="#fff"/>
+        <path d="M46 47 Q50 45 54 47 L50 53 Z" fill="var(--owl-accent)"/>
+        <!-- Open book -->
+        <path d="M24 70 Q37 64 50 70 Q63 64 76 70 L74 88 Q62 82 50 88 Q38 82 26 88 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="50" y1="70" x2="50" y2="88" stroke="#f59e0b" stroke-width="2"/>
+      </svg>
+
+      <!-- Sticker 2: Cute Mini Owl cheering with a tiny German flag -->
+      <svg class="de-sticker st-2" viewBox="0 0 100 100" fill="none">
+        <path d="M24 30 C18 18, 26 12, 36 24 Z" fill="var(--owl-wing)"/>
+        <path d="M72 30 C78 18, 70 12, 60 24 Z" fill="var(--owl-wing)"/>
+        <rect x="18" y="22" width="60" height="62" rx="30" fill="var(--owl-body)"/>
+        <ellipse cx="48" cy="62" rx="20" ry="17" fill="var(--owl-belly)"/>
+        <circle cx="36" cy="45" r="11" fill="#fff"/>
+        <circle cx="60" cy="45" r="11" fill="#fff"/>
+        <path d="M31 45 Q36 39 41 45" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M55 45 Q60 39 65 45" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="26" cy="52" rx="4.5" ry="2.5" fill="var(--owl-cheek)"/>
+        <ellipse cx="70" cy="52" rx="4.5" ry="2.5" fill="var(--owl-cheek)"/>
+        <path d="M44 49 Q48 47 52 49 L48 55 Z" fill="var(--owl-accent)"/>
+        <!-- German flag held on right -->
+        <line x1="80" y1="22" x2="80" y2="74" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+        <rect x="81" y="22" width="16" height="4" fill="#111827" rx="1"/>
+        <rect x="81" y="26" width="16" height="4" fill="#dc2626"/>
+        <rect x="81" y="30" width="16" height="4" fill="#facc15" rx="1"/>
+      </svg>
+
+      <!-- Sticker 3: Cute Golden German Pretzel (Brezel) -->
+      <svg class="de-sticker st-3" viewBox="0 0 100 100" fill="none">
+        <path d="M26 56 C14 40, 24 20, 44 26 C50 28, 50 40, 50 46 C50 40, 50 28, 56 26 C76 20, 86 40, 74 56 C64 68, 36 68, 26 56 Z" stroke="#d97706" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 34 L68 58 M68 34 L32 58" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="38" cy="30" r="2.2" fill="#fff"/>
+        <circle cx="62" cy="30" r="2.2" fill="#fff"/>
+        <circle cx="28" cy="48" r="2.2" fill="#fff"/>
+        <circle cx="72" cy="48" r="2.2" fill="#fff"/>
+        <circle cx="50" cy="64" r="2.2" fill="#fff"/>
+      </svg>
+
+      <!-- Sticker 4: Cute Sleeping / Cozy Mini Owl with Coffee -->
+      <svg class="de-sticker st-4" viewBox="0 0 100 100" fill="none">
+        <path d="M26 30 C20 18, 28 12, 38 24 Z" fill="var(--owl-wing)"/>
+        <path d="M74 30 C80 18, 72 12, 62 24 Z" fill="var(--owl-wing)"/>
+        <rect x="20" y="22" width="60" height="60" rx="30" fill="var(--owl-body)"/>
+        <ellipse cx="50" cy="60" rx="20" ry="17" fill="var(--owl-belly)"/>
+        <circle cx="38" cy="44" r="10.5" fill="#fff"/>
+        <circle cx="62" cy="44" r="10.5" fill="#fff"/>
+        <circle cx="39" cy="44" r="5" fill="#0f172a"/>
+        <circle cx="61" cy="44" r="5" fill="#0f172a"/>
+        <path d="M46 48 Q50 46 54 48 L50 54 Z" fill="var(--owl-accent)"/>
+        <!-- Cozy warm mug -->
+        <rect x="37" y="64" width="26" height="20" rx="5" fill="#fb7185"/>
+        <path d="M63 68 C70 68, 70 79, 63 79" stroke="#fb7185" stroke-width="3.2" fill="none"/>
+        <path d="M44 59 Q46 55 44 52 M52 59 Q54 55 52 52" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+
+      <!-- Sticker 5: Brandenburg Gate (Brandenburger Tor) mini illustration -->
+      <svg class="de-sticker st-5" viewBox="0 0 100 100" fill="none">
+        <rect x="14" y="76" width="72" height="8" rx="3" fill="var(--glass-strong)"/>
+        <rect x="20" y="42" width="8" height="34" rx="2" fill="var(--glass-strong)"/>
+        <rect x="34" y="42" width="8" height="34" rx="2" fill="var(--glass-strong)"/>
+        <rect x="48" y="42" width="8" height="34" rx="2" fill="var(--glass-strong)"/>
+        <rect x="62" y="42" width="8" height="34" rx="2" fill="var(--glass-strong)"/>
+        <rect x="74" y="42" width="8" height="34" rx="2" fill="var(--glass-strong)"/>
+        <rect x="16" y="32" width="68" height="11" rx="3" fill="var(--glass-strong)"/>
+        <path d="M36 32 L42 20 L58 20 L64 32 Z" fill="var(--owl-accent)"/>
+      </svg>
+
+      <!-- Sticker 6: German Tricolor Ribbon Heart -->
+      <svg class="de-sticker st-6" viewBox="0 0 100 100" fill="none">
+        <path d="M50 80 C24 62, 14 44, 24 28 C32 16, 46 20, 50 30 C54 20, 68 16, 76 28 C86 44, 76 62, 50 80 Z" fill="#dc2626"/>
+        <path d="M24 28 C32 16, 46 20, 50 30 C54 20, 68 16, 76 28 C79 33, 80 38, 79 44 L21 44 C20 38, 21 33, 24 28 Z" fill="#111827"/>
+        <path d="M29 61 L71 61 C65 68, 58 74, 50 80 C42 74, 35 68, 29 61 Z" fill="#facc15"/>
+      </svg>
+    </div>
+
+    <div class="welcome-wrap">
+      <div class="owl-stage">
+        <div class="owl-halo"></div>
+        <svg class="owl-svg" viewBox="0 0 240 240" fill="none" aria-label="Lerne Deutsch owl assistant">
+          <!-- Cute Ear Tufts -->
+          <path d="M64 66 C48 40, 62 24, 86 48 Z" fill="var(--owl-body)"/>
+          <path d="M176 66 C192 40, 178 24, 154 48 Z" fill="var(--owl-body)"/>
+          <path d="M66 60 C58 44, 65 36, 78 48 Z" fill="var(--owl-wing)"/>
+          <path d="M174 60 C182 44, 175 36, 162 48 Z" fill="var(--owl-wing)"/>
+
+          <!-- Chubby Body -->
+          <rect x="50" y="48" width="140" height="150" rx="70" fill="var(--owl-body)"/>
+
+          <!-- Compact Teardrop Wings -->
+          <path d="M54 122 C39 127, 37 156, 53 166 C60 169, 63 156, 59 140 C57 130, 56 125, 54 122 Z" fill="var(--owl-wing)"/>
+          <path d="M186 122 C201 127, 203 156, 187 166 C180 169, 177 156, 181 140 C183 130, 184 125, 186 122 Z" fill="var(--owl-wing)"/>
+
+          <!-- Cream Belly & Feather Scallops -->
+          <ellipse cx="120" cy="154" rx="48" ry="40" fill="var(--owl-belly)"/>
+          <path d="M98 158 Q106 165 114 158 M116 158 Q124 165 132 158 M134 158 Q140 164 146 158" stroke="var(--owl-wing)" stroke-width="2.4" stroke-linecap="round" opacity="0.28"/>
+          <path d="M106 172 Q114 179 122 172 M122 172 Q130 179 138 172" stroke="var(--owl-wing)" stroke-width="2.4" stroke-linecap="round" opacity="0.25"/>
+
+          <!-- Big Cute Eye Circles -->
+          <circle cx="92" cy="102" r="29" fill="#ffffff"/>
+          <g class="owl-eye-r">
+            <circle cx="148" cy="102" r="29" fill="#ffffff"/>
+            <circle cx="146" cy="103" r="16.5" fill="#0f172a"/>
+            <circle cx="141" cy="96" r="5.5" fill="#ffffff"/>
+            <circle cx="152" cy="109" r="2.3" fill="#ffffff" opacity="0.85"/>
+          </g>
+
+          <!-- Left Eye Pupil + Double Catchlights -->
+          <circle cx="94" cy="103" r="16.5" fill="#0f172a"/>
+          <circle cx="89" cy="96" r="5.5" fill="#ffffff"/>
+          <circle cx="100" cy="109" r="2.3" fill="#ffffff" opacity="0.85"/>
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="64" cy="120" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="176" cy="120" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+
+          <!-- Rounded Beak -->
+          <path d="M110 110 Q120 105 130 110 L122 124 Q120 128 118 124 Z" fill="var(--owl-accent)"/>
+
+          <!-- German Tricolor Scarf -->
+          <path d="M74 134 Q120 148 166 134 L162 142 Q120 156 78 142 Z" fill="#111827"/>
+          <path d="M78 140 Q120 154 162 140 L159 147 Q120 160 81 147 Z" fill="#dc2626"/>
+          <path d="M81 146 Q120 159 159 146 L156 152 Q120 164 84 152 Z" fill="#facc15"/>
+          <!-- Scarf Tail -->
+          <path d="M146 140 L156 166 L142 162 L138 144 Z" fill="#dc2626"/>
+          <path d="M151 154 L156 166 L142 162 L140 156 Z" fill="#facc15"/>
+
+          <!-- Little Feet -->
+          <path d="M92 196 C88 205, 84 206, 86 208 M96 196 C96 206, 95 208, 97 208 M100 196 C103 205, 106 206, 104 208" stroke="var(--owl-accent)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M136 196 C133 205, 130 206, 132 208 M140 196 C140 206, 140 208, 142 208 M144 196 C148 205, 152 206, 150 208" stroke="var(--owl-accent)" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Cute Sparkle -->
+          <path d="M196 56 L199 63 L206 66 L199 69 L196 76 L193 69 L186 66 L193 63 Z" fill="var(--owl-accent)" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div class="title-block">
+        <h1 class="title">Lerne Deutsch</h1>
+        <p class="subtitle">Grammatik, Wortschatz &amp; Aussprache — alles an einem Ort.</p>
+      </div>
+
+      <button id="tap-start" class="tap-btn" type="button">
+        <span>Tap to start</span>
+        <span class="tap-icon-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </span>
+      </button>
+
+      <div id="preview-note" class="preview-note" hidden>
+        Preview only — not integrated yet. <a href="/" style="color:inherit">Open main app →</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const KEY = "deutschpilot-theme";
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const label = document.getElementById("theme-label");
+
+    function applyTheme(mode) {
+      const m = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", m);
+      icon.textContent = m === "dark" ? "☀️" : "🌙";
+      label.textContent = m === "dark" ? "Light" : "Dark";
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    applyTheme(saved === "dark" ? "dark" : "light");
+
+    btn.onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    };
+
+    document.getElementById("tap-start").onclick = () => {
+      document.getElementById("preview-note").hidden = false;
+    };
+  </script>
+</body>
+</html>
