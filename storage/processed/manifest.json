@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "documents": {
+    "adjectives.pdf": {
+      "sha256": "133191dd4ce602879a75c229f09250300aba8e6c1b547882d91ec008b6159b02",
+      "chunk_file": "adjectives.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "animals_and_nature.pdf": {
+      "sha256": "3620ccf5bdec176a281137bfd63f14693a4140759e511183ee969886d6df5653",
+      "chunk_file": "animals_and_nature.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "cases.pdf": {
+      "sha256": "3694ee3c358510873f88732ab459c0bc5b90bb1a46b2604fb40a0660e2f0365f",
+      "chunk_file": "cases.pdf.jsonl",
+      "chunk_count": 6
+    },
+    "clauses.pdf": {
+      "sha256": "71bdbef3f413ed4d4c97b210793aba8ae22ed879b73b9bd7720b8d37516c0eb5",
+      "chunk_file": "clauses.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "clothing.pdf": {
+      "sha256": "3d76a40cf3572bb2b2e4eaa0b5d6913d32416b41141350026393f3b56cf469a6",
+      "chunk_file": "clothing.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "common_verbs.pdf": {
+      "sha256": "401332c4eb7308124f303d1af35b625991d1f522a5c002b29d01d6edabfa18ae",
+      "chunk_file": "common_verbs.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "conversation_and_requests.pdf": {
+      "sha256": "1779497d4b9b0f1507aee192d98625894a3c3e0fdfbcfeca2172d514e959b3e8",
+      "chunk_file": "conversation_and_requests.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "daily_life.pdf": {
+      "sha256": "ac6aac4c0649f48a31197480abba3e595a225ecb943996efa931b20caf47820c",
+      "chunk_file": "daily_life.pdf.jsonl",
+      "chunk_count": 6
+    },
+    "environment.pdf": {
+      "sha256": "8b604ec742dcd146a79791cf0a22466621ba4470d9e538ae8e190b2e87f81a30",
+      "chunk_file": "environment.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "everyday_sentences.pdf": {
+      "sha256": "c514341e655d93729885f4636487e8bd3956db526aab72991f9cf8f2608c0f61",
+      "chunk_file": "everyday_sentences.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "family.pdf": {
+      "sha256": "ec1f4a74c3892de80ff569a4934c451aabfa43dc2453eac4c7a9ab9f8a143c6c",
+      "chunk_file": "family.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "futur_1.pdf": {
+      "sha256": "d437ea59fc862af0da75b400fcd0219c1f4329d808f18df41ecf127de9d69fc2",
+      "chunk_file": "futur_1.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "German-Reference.pdf": {
+      "sha256": "2019ad7c0984b10b02816684213a3b1577814212d0164b18b6cbea303d59e2d4",
+      "chunk_file": "German-Reference.pdf.jsonl",
+      "chunk_count": 31
+    },
+    "grammar.pdf": {
+      "sha256": "2f918c63d9a429c044852e0d3431c5dc9c6f8c1722c1fb929e78d344ac658e82",
+      "chunk_file": "grammar.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "health.pdf": {
+      "sha256": "577b4426788aa09d95398b9b0cb7d6e87cec55b1cc86ed3cfe6de4af4b91513e",
+      "chunk_file": "health.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "home_and_daily_life.pdf": {
+      "sha256": "dafb71a0e5451e9f4a8e1c9f18a46420216dbc9c015d58990b8ee0dd41ee92b2",
+      "chunk_file": "home_and_daily_life.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "imperative.pdf": {
+      "sha256": "c4863111b834bff10418c3b055c925dc2d18b80e01433d1423b466e00f6fba48",
+      "chunk_file": "imperative.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "konjunktiv_2.pdf": {
+      "sha256": "e8563e18d9f2bfd243d98ee155dca818c16703d8c9441727fcb937b030cc260f",
+      "chunk_file": "konjunktiv_2.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "lassen.pdf": {
+      "sha256": "875b87e9422574e2ba13b6ee970483a8dedae986d16aa32fb122c5aa97a5719d",
+      "chunk_file": "lassen.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "media_and_technology.pdf": {
+      "sha256": "06256a1a3664382d58b5d69c941bf379589fa5cff3534e96017fcadc1e977421",
+      "chunk_file": "media_and_technology.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "modal_verbs.pdf": {
+      "sha256": "c524711ec1c0f28c1b097c816fc2b5b863ae57927f841232bc5cf29c8ca9c729",
+      "chunk_file": "modal_verbs.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "negation.pdf": {
+      "sha256": "5ae301bcb81f628f369eb4f0320c6c857c2b46ba597d317553314bfdbaf30695",
+      "chunk_file": "negation.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "nouns.pdf": {
+      "sha256": "9f1ac42ad807a8cc8dfb4a4d2f2f57ded1b44619055b55f94e759dc23d52a9f6",
+      "chunk_file": "nouns.pdf.jsonl",
+      "chunk_count": 5
+    },
+    "numbers.pdf": {
+      "sha256": "cd49cd50963b2f051919a4e42934c6c0f4961f0a64b4a1e9096735070133ebca",
+      "chunk_file": "numbers.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "opinions_and_feelings.pdf": {
+      "sha256": "01c0a154766ca4e6566e9f586901b66b35cf5dcb55ae524caa841b14f3147a25",
+      "chunk_file": "opinions_and_feelings.pdf.jsonl",
+      "chunk_count": 6
+    },
+    "opinions_and_ideas.pdf": {
+      "sha256": "19355772327692bd2ec8c961321a272d302cc5f2f1a5638fc0ea9441f9dcdaf4",
+      "chunk_file": "opinions_and_ideas.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "passive.pdf": {
+      "sha256": "a45778983202e89e52c492f2f80fb71a1b89cf99962f093d19d7a3c86d515e2f",
+      "chunk_file": "passive.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "past_tenses.pdf": {
+      "sha256": "c8d9cb44b5f4703e50aad0cc481f9f5f3810e343db8560f62f0b6729d547619e",
+      "chunk_file": "past_tenses.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "people_and_descriptions.pdf": {
+      "sha256": "ac4b7b0ae8cde77c00f1b54043b0ad8e3898c1fdf7f4650091fd63393bebdce5",
+      "chunk_file": "people_and_descriptions.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "phrases.pdf": {
+      "sha256": "66c1232da08d6a2105deabb0ddc9aec502d56b9cd83dbfa113842b42f61fff26",
+      "chunk_file": "phrases.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "plural_forms.pdf": {
+      "sha256": "a40eb9e37d8b14e2962a445125b2e31e8dd70f252c85d75589f508884cbacdd0",
+      "chunk_file": "plural_forms.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "prepositions.pdf": {
+      "sha256": "6006cfe07edec0c96d9651a7c1fabbf3d48788e9a76224bdbe5783f9d8d53402",
+      "chunk_file": "prepositions.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "present_tense.pdf": {
+      "sha256": "dccdfcb204defaa1477f5849939726da4190d4c0a7d21e9ba6000c47f09bb4e4",
+      "chunk_file": "present_tense.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "pronouns_and_objects.pdf": {
+      "sha256": "cd776610f15ffde9d5a75bf13ea34ce7f626b5caf9712ebe7d674ae1bd077c18",
+      "chunk_file": "pronouns_and_objects.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "pronunciation.pdf": {
+      "sha256": "fee96972dd89f1a385a529ac0c7543791ebf7d85e837d31c422950c1a2e06ca1",
+      "chunk_file": "pronunciation.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "reading_texts.pdf": {
+      "sha256": "314697a3a382f2d07ccf054bb3d0f81c20696c3bc518864dbf019e4468a56c7a",
+      "chunk_file": "reading_texts.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "reflexive_verbs.pdf": {
+      "sha256": "aa90d73be60ea01ffa6ebbd33b5bd60445e990ddfa79037c078a09083deca082",
+      "chunk_file": "reflexive_verbs.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "requests_and_questions.pdf": {
+      "sha256": "8054615706a8f46be9a71d2c0a28bde2753447e701929314a5ec894ceb43f6a0",
+      "chunk_file": "requests_and_questions.pdf.jsonl",
+      "chunk_count": 5
+    },
+    "separable_and_inseparable_verbs.pdf": {
+      "sha256": "4a8b4c22edef0cf3e9d0d25f9286f84984f4bc5fd588317c03e7d646078d2285",
+      "chunk_file": "separable_and_inseparable_verbs.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "shopping_food_money.pdf": {
+      "sha256": "31b0825741fa03cf541146bfe98c2080a42cadfca33c5e31ac18a168159eabaa",
+      "chunk_file": "shopping_food_money.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "society_culture_leisure.pdf": {
+      "sha256": "87ea04f8b77f4d9acb1f887dc1f224aeffc64546128ef62d0d28216f263802a0",
+      "chunk_file": "society_culture_leisure.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "time_and_dates.pdf": {
+      "sha256": "7f85a830b12b7b6d8fe9031b9d4cd894fdb9ba5bbca3ee5ae976c93d8dfaf21e",
+      "chunk_file": "time_and_dates.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "travel.pdf": {
+      "sha256": "72bec15e841cb77b179793aa690b4d6a2f0cb45485b07d92833ea1de9671e28a",
+      "chunk_file": "travel.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "verbs.pdf": {
+      "sha256": "9aaab9373753142f13ef49f13d0e2e0f823e6d5f322295aabe1f038792076653",
+      "chunk_file": "verbs.pdf.jsonl",
+      "chunk_count": 3
+    },
+    "wishes_and_hypotheticals.pdf": {
+      "sha256": "94c11cdf2518629c52c415af2a762adec1478c2ddb66ca8410ac56fa382ae606",
+      "chunk_file": "wishes_and_hypotheticals.pdf.jsonl",
+      "chunk_count": 4
+    },
+    "word_order_and_questions.pdf": {
+      "sha256": "3342ac835bc3d88ecdf6c12facf5a9c47732a0e436543f2988dd6cb30e02d673",
+      "chunk_file": "word_order_and_questions.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "work_and_education.pdf": {
+      "sha256": "9ca8d94de192580c23b7396d17cbe95edda3aa40f2c6332957d2c29d3b876133",
+      "chunk_file": "work_and_education.pdf.jsonl",
+      "chunk_count": 2
+    },
+    "writing_templates.pdf": {
+      "sha256": "6878adf19565244632b3a111412ba7aeab07917d7e74b5b286d3a4e5d0d03a02",
+      "chunk_file": "writing_templates.pdf.jsonl",
+      "chunk_count": 1
+    },
+    "Sentence_01.pdf": {
+      "sha256": "939445e89c9994df578cd4ec16c6523f7319808db43c0b540d8b2d40e09909eb",
+      "chunk_file": "Sentence_01.pdf.jsonl",
+      "chunk_count": 24
+    },
+    "Sentence_02.pdf": {
+      "sha256": "774af138d54001cb14094b73bf7f36d6c319b4b282b5c0b5baab5427bd444fc5",
+      "chunk_file": "Sentence_02.pdf.jsonl",
+      "chunk_count": 28
+    },
+    "Sentence_03.pdf": {
+      "sha256": "2d2090797b0e943b2265145accb1517ae022424ec54d60cf0da5b52964474e28",
+      "chunk_file": "Sentence_03.pdf.jsonl",
+      "chunk_count": 30
+    },
+    "Sentence_04.pdf": {
+      "sha256": "e51d5fcc075dec45630d258bdafcda9bb5ce93f4b067e6cfdc3446f5e3b5a7eb",
+      "chunk_file": "Sentence_04.pdf.jsonl",
+      "chunk_count": 32
+    },
+    "Sentence_05.pdf": {
+      "sha256": "62ca9f3d25339404444b7c726dafe1806a69d36943e1c9440aa764a814062b62",
+      "chunk_file": "Sentence_05.pdf.jsonl",
+      "chunk_count": 34
+    },
+    "Sentence_06.pdf": {
+      "sha256": "c6ab24586f30024c92f523ec4b4cadb1621b7b1178fb1f2e653fdf28a38a41da",
+      "chunk_file": "Sentence_06.pdf.jsonl",
+      "chunk_count": 35
+    },
+    "Sentence_07.pdf": {
+      "sha256": "de2428b9d7acea9f051f654cd71ac6a2819b3e6f7d66673471b3849909f2a814",
+      "chunk_file": "Sentence_07.pdf.jsonl",
+      "chunk_count": 35
+    },
+    "Sentence_08.pdf": {
+      "sha256": "d424b131ac63eed5c87587a4dfebc78edfc81b49583d39368df2e849d4f5028e",
+      "chunk_file": "Sentence_08.pdf.jsonl",
+      "chunk_count": 38
+    },
+    "Sentence_09.pdf": {
+      "sha256": "226849dd65f22229c540b9a613638683768c7e7cb29789dac0b634e43c3feca5",
+      "chunk_file": "Sentence_09.pdf.jsonl",
+      "chunk_count": 39
+    },
+    "Sentence_10.pdf": {
+      "sha256": "6c8da36faedef4c06f6c59297c4b26d5b5da6972c6d4977fc8974c6dcf3128f6",
+      "chunk_file": "Sentence_10.pdf.jsonl",
+      "chunk_count": 40
+    },
+    "Sentence_11.pdf": {
+      "sha256": "8d6a5b7ea2fb649d203852157a3344d8c39ee1a7a1430267f684617836b6fd0f",
+      "chunk_file": "Sentence_11.pdf.jsonl",
+      "chunk_count": 40
+    },
+    "Sentence_12.pdf": {
+      "sha256": "d0335c3742969e81548d0445c02369932ffb75650eda65fb8144089f01917efc",
+      "chunk_file": "Sentence_12.pdf.jsonl",
+      "chunk_count": 41
+    },
+    "Sentence_13.pdf": {
+      "sha256": "1076014b170e4de19eb6a7c427151c441965e9760004d796ac91f4909d33b6aa",
+      "chunk_file": "Sentence_13.pdf.jsonl",
+      "chunk_count": 43
+    },
+    "Sentence_14.pdf": {
+      "sha256": "9602769e048b71b2b0e96466022f801c546f5f410790a07db0c7299053e4a508",
+      "chunk_file": "Sentence_14.pdf.jsonl",
+      "chunk_count": 45
+    }
+  }
+}
