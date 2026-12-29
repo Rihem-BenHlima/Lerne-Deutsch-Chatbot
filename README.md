@@ -147,6 +147,10 @@ python scripts/build_index.py --backend local
 EMBED_BACKEND=local pytest backend/tests   # PowerShell: set $env:EMBED_BACKEND="local" first
 ```
 
+## Data sources
+
+Example sentences in `Sentence_*.pdf` are from [Tatoeba](https://tatoeba.org), licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), and reformatted as PDFs.
+
 ## Limits
 
 - **No login.** The tutor is designed for one person on their own computer. Anyone who can reach the server can read and delete every chat, so don't expose it to a network or the internet. For that reason, `docker-compose.yml` publishes port 8000 on localhost only (`127.0.0.1:8000:8000`).
