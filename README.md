@@ -16,13 +16,13 @@ A German tutor for CEFR A1 to B1 that runs on your own machine. It answers quest
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-## Demo
-
-[▶ Watch the project demo](assets/demo.mp4)
-
 ## Architecture
 
 ![Architecture](assets/architecture.svg)
+
+## Demo
+
+[▶ Watch the project demo](assets/demo.mp4)
 
 ## How it works
 
@@ -88,9 +88,9 @@ You can change the chat model with `LLM_MODEL` in `backend/.env`, for example `q
 ## Technologies
 
 - **Local models with Ollama:** answers are written on your own machine by `qwen3:4b-instruct`, with `bge-m3` as an optional embedding model.
-- **RAG (retrieval-augmented generation):** combines keyword (BM25) and vector search over the course material, then a local model writes the answer from the passages found.
+- **RAG (Retrieval-Augmented Generation):** combines keyword (BM25) and vector search over the course material, then a local model writes the answer from the passages found.
 - **MCP (Model Context Protocol):** local tools for word lookup, verb conjugation and searching the course material.
-- **CI/CD (GitHub Actions, continuous delivery):** checks, tests, builds the Docker image and publishes it to GitHub Container Registry.
+- **CI/CD (Continuous Integration, Continuous Delivery):** GitHub Actions checks, tests, builds the Docker image and publishes it to GitHub Container Registry.
 - **Also used:** Python, FastAPI, SQLite, ChromaDB, scikit-learn, Piper, HTML/CSS/JavaScript and Docker.
 
 ## Quick start
