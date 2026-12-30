@@ -90,7 +90,7 @@ You can change the chat model with `LLM_MODEL` in `backend/.env`, for example `q
 - **Local models with Ollama:** answers are written on your own machine by `qwen3:4b-instruct`, with `bge-m3` as an optional embedding model.
 - **RAG (retrieval-augmented generation):** combines keyword (BM25) and vector search over the course material, then a local model writes the answer from the passages found.
 - **MCP (Model Context Protocol):** local tools for word lookup, verb conjugation and searching the course material.
-- **CI/CD (GitHub Actions):** checks, tests, builds the Docker image and publishes it to GitHub Container Registry.
+- **CI/CD (GitHub Actions, continuous delivery):** checks, tests, builds the Docker image and publishes it to GitHub Container Registry.
 - **Also used:** Python, FastAPI, SQLite, ChromaDB, scikit-learn, Piper, HTML/CSS/JavaScript and Docker.
 
 ## Quick start
